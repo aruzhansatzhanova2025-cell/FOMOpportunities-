@@ -1,0 +1,154 @@
+[
+ {
+  "id": "copernicus",
+  "title": "Copernicus Olympiad",
+  "cat": "Olympiad",
+  "tags": [
+   "OLYMPIAD",
+   "INTERNATIONAL"
+  ],
+  "date": "2027-01-18",
+  "org": "Copernicus Olympiad",
+  "where": "International · Online",
+  "country": "International",
+  "audience": "School students",
+  "format": "Online",
+  "fee": "Paid",
+  "deadline": "Registration deadline: check official announcement",
+  "desc": "International academic competition for school students.",
+  "url": "https://www.copernicusolympiad.com/"
+ },
+ {
+  "id": "nasa",
+  "title": "NASA Space Apps Challenge",
+  "cat": "Hackathon",
+  "tags": [
+   "HACKATHON",
+   "GLOBAL"
+  ],
+  "date": "2027-10-04",
+  "org": "NASA Space Apps",
+  "where": "Worldwide · Local & online",
+  "country": "International",
+  "audience": "All students",
+  "format": "Hybrid",
+  "fee": "Free",
+  "deadline": "Dates vary by local event",
+  "desc": "A global hackathon using open data to solve real-world challenges.",
+  "url": "https://www.spaceappschallenge.org/"
+ },
+ {
+  "id": "daryn",
+  "title": "Daryn Republican Olympiad",
+  "cat": "Olympiad",
+  "tags": [
+   "OLYMPIAD",
+   "KAZAKHSTAN"
+  ],
+  "date": "2027-02-22",
+  "org": "Daryn Center",
+  "where": "Kazakhstan · Offline",
+  "country": "Kazakhstan",
+  "audience": "School students",
+  "format": "Offline",
+  "fee": "Free",
+  "deadline": "Check official subject schedule",
+  "desc": "Subject-based academic competition for students in Kazakhstan.",
+  "url": "https://daryn.kz/"
+ },
+ {
+  "id": "research",
+  "title": "International Youth Research Forum",
+  "cat": "Research",
+  "tags": [
+   "RESEARCH",
+   "STUDENT-LED"
+  ],
+  "date": "2027-03-15",
+  "org": "Youth Research Network",
+  "where": "Online",
+  "country": "International",
+  "audience": "University students",
+  "format": "Online",
+  "fee": "Free",
+  "deadline": "Abstract submission: check organizer page",
+  "desc": "Present student research and connect with young researchers.",
+  "url": ""
+ },
+ {
+  "id": "ssp",
+  "title": "Summer Science Program",
+  "cat": "Summer program",
+  "tags": [
+   "SUMMER PROGRAM",
+   "STEM"
+  ],
+  "date": "2027-06-01",
+  "org": "SSP",
+  "where": "United States",
+  "country": "United States",
+  "audience": "School students",
+  "format": "Offline",
+  "fee": "Funded",
+  "deadline": "Application dates depend on cohort",
+  "desc": "A collaborative, intensive summer research experience.",
+  "url": "https://ssp.org/"
+ },
+ {
+  "id": "first",
+  "title": "FIRST Robotics Competition",
+  "cat": "Robotics",
+  "tags": [
+   "ROBOTICS",
+   "TEAM"
+  ],
+  "date": "2027-04-10",
+  "org": "FIRST",
+  "where": "Multiple locations",
+  "country": "International",
+  "audience": "School students",
+  "format": "Offline",
+  "fee": "Paid",
+  "deadline": "Regional deadlines vary",
+  "desc": "Team-based robotics competition with engineering challenges.",
+  "url": "https://www.firstinspires.org/robotics/frc"
+ },
+ {
+  "id": "climate",
+  "title": "Global Youth Climate Grants",
+  "cat": "Scholarship",
+  "tags": [
+   "GRANT",
+   "YOUTH"
+  ],
+  "date": "2027-05-30",
+  "org": "Youth Climate Fund",
+  "where": "International · Online",
+  "country": "International",
+  "audience": "All students",
+  "format": "Online",
+  "fee": "Free",
+  "deadline": "Application dates to be confirmed",
+  "desc": "Small grants for youth-led climate projects.",
+  "url": ""
+ },
+ {
+  "id": "startup",
+  "title": "Student Startup Weekend",
+  "cat": "Youth",
+  "tags": [
+   "STARTUP",
+   "COMMUNITY"
+  ],
+  "date": "2027-02-08",
+  "org": "Student Founders",
+  "where": "Almaty · Hybrid",
+  "country": "Kazakhstan",
+  "audience": "University students",
+  "format": "Hybrid",
+  "fee": "Free",
+  "deadline": "Limited team places",
+  "desc": "A student-organized weekend to build and pitch early ideas.",
+  "url": ""
+ }
+]

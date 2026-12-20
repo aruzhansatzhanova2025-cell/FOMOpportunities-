@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOMO — Discover opportunities</title>
+<style>
+:root{
+  --bg:#07090e;--panel:#101626;--panel2:#151d30;--line:#283247;
+  --text:#f4f6fb;--muted:#9aa6ba;--accent:#a9c8ff;--accent2:#dce8ff;
+  --green:#b9e4cf;--yellow:#f1d7a0;--radius:18px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit} button{cursor:pointer}
+.app{max-width:1440px;margin:auto;min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+.sidebar{border-right:1px solid #1d2637;padding:28px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 12px 36px;font-weight:800;font-size:22px;letter-spacing:-.8px}
+.logo{width:30px;height:30px;border-radius:10px;background:var(--accent);color:#101626;display:grid;place-items:center;font-weight:900;font-size:17px}
+.nav-label{font-size:10px;color:#718097;text-transform:uppercase;letter-spacing:1.5px;padding:0 13px;margin:8px 0 10px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav button{border:0;background:transparent;color:#aab5c7;text-align:left;padding:11px 13px;border-radius:11px;display:flex;align-items:center;gap:12px}
+.nav button.active,.nav button:hover{background:#172238;color:white}
+.nav .ico{width:18px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;border-top:1px solid #1d2637;padding:18px 10px 0;color:var(--muted);font-size:12px}
+.main{min-width:0;padding:26px 42px 60px;max-width:1180px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+.crumb{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--line);background:#0e1421;color:#dce4f2;border-radius:999px;padding:8px 13px;font-size:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#d4e2fa;color:#101626;display:grid;place-items:center;font-weight:800}
+.hero{background:linear-gradient(115deg,#131e34,#0e1422 68%);border:1px solid #26334a;border-radius:22px;padding:27px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:27px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #34445f;border-radius:50%;right:80px;top:-150px;box-shadow:0 0 0 30px #ffffff04,0 0 0 60px #ffffff03}
+.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font-size:34px;line-height:1.08;letter-spacing:-1.5px;margin:10px 0 10px;max-width:550px}
+.hero p{color:#aebbd0;margin:0 0 20px;max-width:470px}
+.primary{border:0;border-radius:10px;padding:11px 17px;background:var(--accent);color:#101827;font-weight:750}
+.hero-note{position:relative;z-index:1;min-width:155px;text-align:right;color:#aebbd0;font-size:11px}
+.hero-note strong{display:block;font-size:35px;color:white;letter-spacing:-2px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}
+h2{font-size:21px;letter-spacing:-.6px;margin:0} .sub{color:var(--muted);font-size:12px;margin-top:3px}
+.text-btn{background:none;border:0;color:var(--accent);font-size:12px}
+.category-row{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#0d1320;color:#b9c5d7;border-radius:999px;padding:8px 13px;font-size:12px}
+.chip.selected{background:#dce8ff;color:#101827;border-color:#dce8ff;font-weight:700}
+.toolbar{display:grid;grid-template-columns:minmax(190px,1fr) 160px 160px 145px;gap:9px;margin:16px 0}
+.field{border:1px solid var(--line);background:#0d1320;border-radius:10px;color:#dce4f2;padding:10px 12px;min-width:0;outline:none}
+.field:focus{border-color:#8eb5f5}
+.event-list{display:grid;gap:11px}
+.event{background:var(--panel);border:1px solid #202c41;border-radius:16px;padding:17px;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:16px;align-items:start;transition:.18s}
+.event:hover{border-color:#526b91;transform:translateY(-1px)}
+.datebox{width:56px;height:60px;border-radius:12px;background:#1b2942;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eaf1ff}
+.datebox b{font-size:21px;line-height:1}.datebox span{font-size:10px;color:#aebbd0;letter-spacing:1px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.tag{font-size:9px;letter-spacing:.6px;text-transform:uppercase;border-radius:5px;padding:4px 7px;background:#26344d;color:#dce8ff}
+.tag.free{background:#1e3a34;color:var(--green)}.tag.deadline{background:#403523;color:var(--yellow)}
+.event h3{font-size:16px;margin:0 0 5px;letter-spacing:-.3px}.event p{margin:0;color:var(--muted);font-size:12px}
+.meta{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px;color:#c2ccdc;font-size:11px}
+.save{border:0;background:transparent;color:#aab8cd;font-size:21px;padding:2px 5px}.save.saved{color:var(--accent)}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
+.mini-panel{background:#0d1320;border:1px solid #202c41;border-radius:16px;padding:17px}
+.mini-panel h3{margin:0 0 12px;font-size:15px}
+.person,.org{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1e293c}
+.person:first-of-type,.org:first-of-type{border-top:0}
+.face{width:34px;height:34px;border-radius:11px;background:#253650;display:grid;place-items:center;color:#dce8ff;font-weight:700}
+.person small,.org small{display:block;color:var(--muted);font-size:10px}
+.follow{margin-left:auto;background:transparent;border:1px solid #35435a;border-radius:8px;color:#dce8ff;padding:6px 9px;font-size:10px}
+.mobile-nav{display:none}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:20px 18px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0c111d;border-top:1px solid #263247;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:none;color:#9ba9be;font-size:10px;display:grid;gap:3px;justify-items:center}.mobile-nav button.active{color:var(--accent)}.mobile-nav span{font-size:17px}.hero{padding:22px}.hero h1{font-size:28px}.hero-note{display:none}}
+@media(max-width:600px){.main{padding:16px 13px 90px}.topbar{margin-bottom:18px}.hero{border-radius:17px;padding:20px}.hero h1{font-size:27px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.event{grid-template-columns:47px minmax(0,1fr) auto;padding:13px;gap:11px}.datebox{width:46px;height:53px}.datebox b{font-size:18px}.event h3{font-size:14px}.meta{gap:8px;font-size:10px}.lower-grid{grid-template-columns:1fr}.section-head{margin-top:24px}}
+
+.view-panel{display:none;margin-top:8px}.view-panel.active{display:block}
+.page-intro{margin:10px 0 22px}.page-intro h1{font-size:30px;letter-spacing:-1px;margin:0 0 7px}.page-intro p{color:var(--muted);margin:0}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
+.detail-card,.info-card,.community-card{background:var(--panel);border:1px solid #202c41;border-radius:17px;padding:19px}
+.detail-card h1{font-size:27px;margin:10px 0}.detail-card p,.community-card p{color:#b5c0d1;line-height:1.6}
+.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.detail-meta div{background:#0c1320;border:1px solid #202c41;border-radius:10px;padding:10px}
+.detail-meta small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.detail-meta b{font-size:12px}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.community-card h3{margin:10px 0 5px;font-size:16px}.community-card p{font-size:12px;margin:0 0 12px}
+.card-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.outline-btn{border:1px solid #394963;background:transparent;color:#dce8ff;border-radius:9px;padding:8px 11px;font-size:11px}
+.action-wide{width:100%;margin-top:9px}.modal-backdrop{display:none;position:fixed;inset:0;background:#02040bd9;z-index:30;padding:18px;overflow:auto}
+.modal-backdrop.open{display:grid;place-items:center}.modal{max-width:820px;width:100%;position:relative;max-height:calc(100dvh - 28px);overflow:auto;border-radius:18px}
+@media(max-width:700px){.detail-layout,.cards-grid{grid-template-columns:1fr}.page-intro h1{font-size:26px}}
+
+/* Telegram Mini App adaptation + functional calendar */
+:root{--tg-safe-top:env(safe-area-inset-top,0px);--tg-safe-bottom:env(safe-area-inset-bottom,0px)}
+body{padding-top:var(--tg-safe-top)}
+.app{min-height:100dvh}.main{padding-bottom:calc(76px + var(--tg-safe-bottom))}
+.calendar-shell{background:var(--panel);border:1px solid #202c41;border-radius:18px;padding:18px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.cal-month{font-size:20px;font-weight:800;letter-spacing:-.5px}.cal-controls{display:flex;gap:7px}
+.cal-controls button,.cal-today{border:1px solid var(--line);background:#0d1320;color:#e7eefb;border-radius:9px;padding:8px 11px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-weekday{text-align:center;color:var(--muted);font-size:10px;padding:7px 0}
+.cal-day{min-height:66px;border:1px solid #202c41;border-radius:10px;background:#0c1320;color:#e8edf6;text-align:left;padding:7px;position:relative}
+.cal-day.muted{opacity:.35}.cal-day.today{border-color:var(--accent)}.cal-day.selected{background:#1b2a43;border-color:var(--accent)}
+.cal-day .day-num{font-size:12px;font-weight:700}.cal-day .dot-row{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+.cal-day .dot{width:5px;height:5px;border-radius:50%;background:#b9d1fa}.cal-day .event-count{font-size:9px;color:#aebbd0;margin-top:3px}
+.selected-date{margin:17px 0 10px;font-size:15px;font-weight:750}.calendar-events{display:grid;gap:9px}
+.cal-event{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #202c41;border-radius:12px;background:#0d1320;cursor:pointer}
+.cal-event:hover{border-color:#526b91}.cal-event .event-info{min-width:0;flex:1}.cal-event b{display:block;font-size:13px}.cal-event small{color:var(--muted)}
+.cal-legend{display:flex;gap:14px;color:var(--muted);font-size:10px;margin-top:12px}
+.telegram-hint{display:none;font-size:10px;color:var(--muted)}
+@media(max-width:600px){.cal-day{min-height:52px;padding:5px;border-radius:8px}.cal-day .event-count{font-size:8px}.calendar-shell{padding:12px}.cal-month{font-size:17px}.main{padding-top:12px}}
+
+
+/* V4 mobile navigation: fixed five-tab bar + accessible More sheet */
+.mobile-nav{display:none}
+.more-backdrop{display:none;position:fixed;inset:0;background:#02040bb8;z-index:19}
+.more-backdrop.open{display:block}
+.more-sheet{display:none;position:fixed;z-index:20;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));background:#111a2a;border:1px solid #34435d;border-bottom:0;border-radius:20px 20px 0 0;padding:10px 16px 16px;box-shadow:0 -18px 50px #0008}
+.more-sheet.open{display:block}
+.sheet-handle{width:36px;height:4px;border-radius:9px;background:#52617a;margin:2px auto 15px}
+.sheet-title{font-size:17px;font-weight:800;margin:0 0 10px 3px}
+.more-sheet button{display:grid;grid-template-columns:34px 1fr 20px;grid-template-rows:auto auto;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid #253149;background:transparent;color:#edf2fb;padding:12px 4px}
+.more-sheet button>span{grid-row:1/3;font-size:19px;color:#b9d1fa}
+.more-sheet button b{font-size:13px}.more-sheet button small{font-size:10px;color:#98a7be}.more-sheet button i{grid-column:3;grid-row:1/3;font-style:normal;color:#9aabc4;font-size:20px}
+.mobile-nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){
+ .app{display:block}.sidebar{display:none}
+ .main{padding:14px 14px calc(86px + env(safe-area-inset-bottom));width:100%}
+ .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:18;height:calc(62px + env(safe-area-inset-bottom));padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:#0c111d;border-top:1px solid #29354a;justify-content:space-around;gap:0;overflow:visible}
+ .mobile-nav button{flex:1 1 20%;min-width:0;border:0;background:transparent;color:#92a0b5;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 0}
+ .mobile-nav button span{font-size:19px;line-height:1.1}
+ .mobile-nav button.active{color:#c4d9ff}
+ .mobile-nav button.active span{filter:drop-shadow(0 0 5px #a9c8ff66)}
+ .topbar{margin-bottom:18px}
+}
+@media(min-width:901px){.more-sheet,.more-backdrop{display:none!important}}
+
+@media(min-width:0px){.toolbar{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.toolbar .search{grid-column:1/-1}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body><div style="background:#1b2942;color:#dce8ff;text-align:center;font-size:11px;padding:6px">Demo mode: no server, data is saved only in your browser</div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">F</div> fomo<span style="color:#9aa6ba;font-weight:500">.</span></div>
+  <div class="nav-label">Discover</div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-page="Home"><span class="ico">⌂</span>Home</button>
+    <button data-page="Explore"><span class="ico">⌕</span>Explore</button>
+    <button data-page="Calendar"><span class="ico">▦</span>Calendar</button>
+    <button data-page="Saved"><span class="ico">♡</span>Saved</button>
+  </nav>
+  <div class="nav-label" style="margin-top:27px">Community</div>
+  <nav class="nav">
+    <button data-page="Friends"><span class="ico">♧</span>Friends</button>
+    <button data-page="Organizations"><span class="ico">✳</span>Organizations</button>
+    <button data-page="Projects"><span class="ico">◫</span>Projects & teams</button>
+  </nav>
+  <div class="nav-label" style="margin-top:27px">You</div>
+  <nav class="nav"><button data-page="Profile"><span class="ico">◉</span>Profile</button></nav>
+  <div class="side-bottom">Discover more. Miss less.<br><span style="color:#66758c">FOMO · Telegram Mini App preview</span></div>
+</aside>
+<main class="main">
+  <div class="topbar"><div class="crumb">Discover / <span id="crumbCurrent" style="color:#e8edf6">Home</span></div><div class="top-actions"><button class="pill" id="submitBtn">＋ Submit opportunity</button><button class="avatar" style="border:0;cursor:pointer" onclick="page('Profile')">A</button></div></div>
+  <section class="hero" id="homeHero">
+    <div><div class="eyebrow">Your next opportunity starts here</div><h1>Find what moves you forward.</h1><p>Olympiads, hackathons, research, summer programs and the people to do them with.</p><button class="primary" onclick="document.getElementById('opportunities').scrollIntoView({behavior:'smooth'})">Explore opportunities&nbsp; →</button></div>
+    <div class="hero-note"><strong>01</strong> place to discover<br>what's next for you</div>
+  </section>
+  <div class="section-head" id="categoryHead"><div><h2>Explore by interest</h2><div class="sub">Choose a field to shape your feed</div></div><button class="text-btn" data-jump="Explore">All categories ↗</button></div>
+  <div class="category-row" id="categories"></div>
+  <div class="section-head" id="opportunities"><div><h2 id="listTitle">Opportunities for you</h2><div class="sub">A curated mix of global and local opportunities</div></div><button class="text-btn" data-jump="Explore">View all →</button></div>
+  <div class="toolbar">
+    <input class="field search" id="search" placeholder="⌕  Search opportunities..." />
+    <div id="filters" style="display:contents"></div>
+  </div>
+  <div class="event-list" id="eventList"></div>
+  <section class="view-panel" id="routeView"></section>
+  <div class="lower-grid">
+    <section class="mini-panel"><h3>People to connect with <button class="text-btn" style="float:right" data-jump="Friends">See all →</button></h3>
+      <div class="person"><div class="face">MK</div><div><b>Mira K.</b><small>Robotics · Astana</small></div><button class="follow">＋ Connect</button></div>
+      <div class="person"><div class="face">AS</div><div><b>Arman S.</b><small>Research · Almaty</small></div><button class="follow">＋ Connect</button></div>
+      <div class="person"><div class="face">DN</div><div><b>Dana N.</b><small>Olympiads · Online</small></div><button class="follow">＋ Connect</button></div>
+    </section>
+    <section class="mini-panel"><h3>Organizations <button class="text-btn" style="float:right" data-jump="Organizations">Explore →</button></h3>
+      <div class="org"><div class="face">✳</div><div><b>QazRobotics</b><small>Robotics community</small></div><button class="follow">View</button></div>
+      <div class="org"><div class="face">R</div><div><b>Research Hub</b><small>Student-led research</small></div><button class="follow">View</button></div>
+      <div class="org"><div class="face">M</div><div><b>MUN Society</b><small>Debate & diplomacy</small></div><button class="follow">View</button></div>
+    </section>
+  </div>
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="modal" id="detailModalContent"></div></div>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Main navigation">
+  <button class="active" data-page="Home"><span>⌂</span>Home</button>
+  <button data-page="Explore"><span>⌕</span>Explore</button>
+  <button data-page="Calendar"><span>▦</span>Calendar</button>
+  <button data-page="Saved"><span>♡</span>Saved</button>
+  <button id="moreNavButton" type="button" aria-expanded="false"><span>•••</span>More</button>
+</nav>
+<div class="more-backdrop" id="moreBackdrop"></div>
+<section class="more-sheet" id="moreSheet" aria-label="More sections">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Your FOMO</div>
+  <button data-page="Friends"><span>♧</span><b>Friends</b><small>Meet people with similar interests</small><i>›</i></button>
+  <button data-page="Organizations"><span>✳</span><b>Organizations</b><small>Clubs and student communities</small><i>›</i></button>
+  <button data-page="Projects"><span>◫</span><b>Projects & teams</b><small>Find teammates and collaborate</small><i>›</i></button>
+  <button data-page="Profile"><span>◉</span><b>Profile</b><small>Your interests and activity</small><i>›</i></button>
+</section>
+<script>
+// FOMO Mini App frontend. Demo data is local until a backend/API is connected.
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#07090e');tg.setBackgroundColor('#07090e');tg.setBottomBarColor('#0c111d')}catch(e){}}
+let opportunities=[],config={categories:[],filters:[]},me=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cleanOpp=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==='string'?esc(v):Array.isArray(v)?v.map(esc):v]));
+const API=async(p,o={})=>{const L=(k,d)=>JSON.parse(localStorage.getItem('fomo-demo-'+k)||d),S=(k,v)=>localStorage.setItem('fomo-demo-'+k,JSON.stringify(v));
+if(p==='/config')return (await fetch('config.json')).json();
+if(p==='/opportunities'&&!o.method)return (await fetch('seed.json')).json();
+if(p==='/me'&&o.method==='POST'){const u=L('me','null')||{id:1,first_name:tg?.initDataUnsafe?.user?.first_name||'Demo',interests:[],onboarded:false,discoverable:false};S('me',u);return{user:u,saved:L('saved','[]')}}
+if(p==='/me'){const u={...L('me','{}'),...o.body,onboarded:true};S('me',u);return{user:u}}
+if(p.startsWith('/saves/')){const s=new Set(L('saved','[]')),id=p.slice(7);o.method==='PUT'?s.add(id):s.delete(id);S('saved',[...s]);return{ok:true}}
+return{ok:true}};
+const people=[['MK','Mira K.','Robotics · Astana','Looking for a robotics team'],['AS','Arman S.','Research · Almaty','Interested in AI and physics'],['DN','Dana N.','Olympiads · Online','Math olympiad participant'],['AT','Ayan T.','Hackathons · Astana','Frontend developer']];
+const orgs=[['✳','QazRobotics','Robotics community','1.2k members'],['R','Research Hub','Student-led research network','840 members'],['M','MUN Society','Debate, diplomacy and conferences','560 members'],['✦','Astana Youth Lab','Youth-led projects and initiatives','320 members']];
+let selected='All',saved=new Set(),currentPage='Home';
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),selectedDate=null;
+const $=id=>document.getElementById(id);
+function fmtDate(iso,opts={day:'numeric',month:'short',year:'numeric'}){return new Date(iso+'T12:00:00').toLocaleDateString('en-US',opts)}
+function eventCard(o){const d=new Date(o.date+'T12:00:00');return `<article class="event" onclick="openOpportunityById('${o.id}')"><div class="datebox"><b>${String(d.getDate()).padStart(2,'0')}</b><span>${d.toLocaleDateString('en-US',{month:'short'}).toUpperCase()}</span></div><div><div class="tags">${o.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag ${o.fee==='Free'||o.fee==='Funded'?'free':''}">${o.fee}</span></div><h3>${o.title}</h3><p>${o.desc}</p><div class="meta"><span>◉ ${o.org}</span><span>⌖ ${o.where}</span></div></div><button class="save ${saved.has(o.id)?'saved':''}" aria-label="Save" onclick="event.stopPropagation();toggleSave('${o.id}')">${saved.has(o.id)?'♥':'♡'}</button></article>`}
+function render(){const q=$('search')?.value.toLowerCase()||'';let items=opportunities.filter(o=>(selected==='All'||o.cat===selected)&&(!q||[o.title,o.desc,o.org,o.cat,o.country].join(' ').toLowerCase().includes(q))&&config.filters.every(f=>{const v=$('f_'+f.key)?.value||'All';return v==='All'||o[f.key]===v||o[f.key]===f.wild}));$('eventList').innerHTML=items.length?items.map(eventCard).join(''):'<div class="empty">No opportunities match these filters.<br>Try changing your search or filters.</div>'}
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);API('/saves/'+id,{method:saved.has(id)?'PUT':'DELETE'}).catch(()=>{});if(currentPage==='Saved')renderSaved();else render();}
+function renderSaved(){$('listTitle').textContent='Your saved opportunities';const xs=opportunities.filter(o=>saved.has(o.id));$('eventList').innerHTML=xs.length?xs.map(eventCard).join(''):'<div class="empty">Your saved opportunities will appear here.<br>Tap ♡ on any opportunity to keep it here.</div>'}
+function openOpportunityById(id){const o=opportunities.find(x=>x.id===id);if(!o)return;const d=new Date(o.date+'T12:00:00');$('detailModalContent').innerHTML=`<div class="detail-layout"><div class="detail-card"><div class="tags">${o.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag ${o.fee==='Free'||o.fee==='Funded'?'free':''}">${o.fee}</span></div><h1>${o.title}</h1><p>${o.desc}</p><div class="detail-meta"><div><small>ORGANIZER</small><b>${o.org}</b></div><div><small>DATE</small><b>${fmtDate(o.date)}</b></div><div><small>ELIGIBILITY</small><b>${o.audience}</b></div><div><small>LOCATION</small><b>${o.where}</b></div><div><small>FORMAT</small><b>${o.format}</b></div><div><small>FEE</small><b>${o.fee}</b></div></div><h3>Important information</h3><p>${o.deadline}</p><p style="font-size:11px;color:var(--muted)">Always verify dates, eligibility and fees on the organizer's official page. Demo listings may not reflect current calls.</p></div><aside class="info-card"><h3>Your opportunity</h3><button class="primary action-wide" onclick="toggleSave('${o.id}');openOpportunityById('${o.id}')">${saved.has(o.id)?'♥ Saved':'♡ Save opportunity'}</button>${o.url?`<a class="outline-btn action-wide" style="display:block;text-align:center;text-decoration:none" href="${o.url}" target="_blank" rel="noopener">Official website ↗</a>`:'<p style="font-size:11px;color:var(--muted)">Official link not added yet.</p>'}<button class="outline-btn action-wide" onclick="addToCalendar('${o.id}')">＋ Add to device calendar</button></aside></div><button class="close-modal" onclick="closeDetail()">×</button>`;$('detailModal').classList.add('open');if(tg)tg.BackButton.show();}
+function closeDetail(){$('detailModal').classList.remove('open');if(tg)tg.BackButton.hide()}
+function addToCalendar(id){const o=opportunities.find(x=>x.id===id);const start=o.date.replaceAll('-','');const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:${o.id}@fomo.app\nDTSTART;VALUE=DATE:${start}\nSUMMARY:${o.title}\nDESCRIPTION:${o.desc.replaceAll('\n',' ')}\nEND:VEVENT\nEND:VCALENDAR`;const blob=new Blob([ics],{type:'text/calendar'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${o.id}.ics`;a.click();URL.revokeObjectURL(url)}
+function renderCalendar(){const first=new Date(calYear,calMonth,1),last=new Date(calYear,calMonth+1,0),offset=(first.getDay()+6)%7,prevDays=new Date(calYear,calMonth,0).getDate();const monthEvents=opportunities.filter(o=>{const d=new Date(o.date+'T12:00:00');return d.getFullYear()===calYear&&d.getMonth()===calMonth});$('calendarContent').innerHTML=`<div class="calendar-shell"><div class="cal-top"><div class="cal-month">${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div><div class="cal-controls"><button onclick="changeMonth(-1)" aria-label="Previous month">‹</button><button class="cal-today" onclick="goToday()">Today</button><button onclick="changeMonth(1)" aria-label="Next month">›</button></div></div><div class="cal-grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="cal-weekday">${x}</div>`).join('')}${Array.from({length:42},(_,i)=>{let day=i-offset+1,ym=calMonth,yy=calYear,muted=false;if(day<1){day=prevDays+day;ym--;muted=true}else if(day>last.getDate()){day-=last.getDate();ym++;muted=true}let dt=new Date(yy,ym,day),iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`,ev=opportunities.filter(o=>o.date===iso),today=new Date(),isToday=dt.toDateString()===today.toDateString();return `<button class="cal-day ${muted?'muted':''} ${isToday?'today':''} ${selectedDate===iso?'selected':''}" onclick="selectCalendarDate('${iso}')"><span class="day-num">${day}</span>${ev.length?`<div class="dot-row">${ev.slice(0,3).map(()=>'<i class="dot"></i>').join('')}</div><div class="event-count">${ev.length} event${ev.length>1?'s':''}</div>`:''}</button>`}).join('')}</div><div class="cal-legend"><span>● Opportunity date</span><span>Outlined = today</span></div></div><div class="selected-date" id="selectedDateTitle">${selectedDate?fmtDate(selectedDate):'Events this month'}</div><div class="calendar-events" id="calendarEvents">${calendarEventList(selectedDate?opportunities.filter(o=>o.date===selectedDate):monthEvents)}</div>`}
+function calendarEventList(items){return items.length?items.map(o=>`<div class="cal-event" onclick="openOpportunityById('${o.id}')"><div class="datebox"><b>${new Date(o.date+'T12:00:00').getDate()}</b><span>${new Date(o.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'}).toUpperCase()}</span></div><div class="event-info"><b>${o.title}</b><small>${o.cat} · ${o.org}</small></div><span>›</span></div>`).join(''):'<div class="empty">No listed opportunities on this date.</div>'}
+function selectCalendarDate(iso){selectedDate=iso;renderCalendar()}function changeMonth(n){calMonth+=n;if(calMonth<0){calMonth=11;calYear--}if(calMonth>11){calMonth=0;calYear++}selectedDate=null;renderCalendar()}function goToday(){const d=new Date();calYear=d.getFullYear();calMonth=d.getMonth();selectedDate=null;renderCalendar()}
+function page(p){window.scrollTo({top:0,behavior:'smooth'});currentPage=p;$('crumbCurrent').textContent=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));const home=p==='Home',listing=home||p==='Explore'||p==='Saved';['homeHero','categoryHead','categories'].forEach(id=>$(id).style.display=home?'':'none');$('opportunities').style.display=listing?'flex':'none';document.querySelector('.toolbar').style.display=(home||p==='Explore')?'grid':'none';$('eventList').style.display=listing?'grid':'none';document.querySelector('.lower-grid').style.display=home?'grid':'none';const r=$('routeView');r.classList.toggle('active',!listing);if(home||p==='Explore'){selected='All';document.querySelectorAll('#categories .chip').forEach(x=>x.classList.toggle('selected',x.dataset.cat==='All'));$('listTitle').textContent=home?'Opportunities for you':'Explore opportunities';render()}if(p==='Saved')renderSaved();if(p==='Calendar'){calYear=new Date().getFullYear();calMonth=new Date().getMonth();selectedDate=null;r.innerHTML=`<div class="page-intro"><div class="eyebrow">Plan ahead</div><h1>Opportunity calendar</h1><p>Browse dates and tap a day to see what's happening.</p></div><div id="calendarContent"></div>`;renderCalendar()}if(p==='Friends')r.innerHTML=`<div class="page-intro"><div class="eyebrow">Grow together</div><h1>Friends</h1><p>Find students with similar interests and connect.</p></div><input class="field" id="peopleSearch" style="width:100%;margin-bottom:14px" placeholder="⌕ Search by name or interest" oninput="filterPeople()"><div class="cards-grid" id="peopleGrid">${people.map(personCard).join('')}</div>`;if(p==='Organizations')r.innerHTML=`<div class="page-intro"><div class="eyebrow">Communities & organizers</div><h1>Organizations</h1><p>Discover student clubs, research communities and teams creating opportunities.</p></div><div class="cards-grid">${orgs.map((o,i)=>`<div class="community-card"><div class="face">${o[0]}</div><h3>${o[1]}</h3><p>${o[2]}</p><div class="card-foot"><span>${o[3]}</span><span>Community</span></div><button class="primary" style="margin-top:12px" onclick="this.textContent=this.textContent==='Following'?'＋ Follow':'Following'">＋ Follow</button></div>`).join('')}</div>`;if(p==='Projects')r.innerHTML=`<div class="page-intro"><div class="eyebrow">Make something happen</div><h1>Projects & teams</h1><p>Find collaborators, join student initiatives or share your own project.</p></div><div class="cards-grid">${[['NASA Space Apps team','Seeking students interested in climate data and frontend development.','3 / 5 members'],['Student research newsletter','A team collecting and publishing student research stories.','4 / 6 members'],['Robotics competition team','Looking for mechanical and programming teammates.','2 / 4 members']].map(x=>`<div class="community-card"><span class="tag">OPEN TO JOIN</span><h3>${x[0]}</h3><p>${x[1]}</p><div class="card-foot"><span>${x[2]}</span><span>Student-led</span></div><button class="primary" style="margin-top:12px" onclick="this.textContent=this.textContent==='Request sent'?'Request to join':'Request sent'">Request to join</button></div>`).join('')}</div><button class="outline-btn" style="margin-top:15px" onclick="alert('Project submission form will be connected to the backend.')">＋ Create a project</button>`;if(p==='Profile')r.innerHTML=`<div class="page-intro"><div class="eyebrow">Your space</div><h1>Profile</h1><p>Your interests, saved opportunities and activity.</p></div><div class="detail-layout"><div class="detail-card"><div class="face" style="width:58px;height:58px;border-radius:17px;font-size:22px">${esc((me?.first_name||'A')[0])}</div><h1>${esc(me?.first_name||'Your profile')}</h1><p>Telegram Mini App preview · Student</p><div class="detail-meta"><div><small>SAVED OPPORTUNITIES</small><b>${saved.size}</b></div><div><small>INTERESTS</small><b>${esc((me?.interests||[]).join(' · ')||'Not set yet')}</b></div><div><small>FRIENDS</small><b>0 connections</b></div><div><small>ORGANIZATIONS</small><b>Not joined yet</b></div></div><button class="outline-btn" onclick="openOnboarding()">Edit profile</button></div><aside class="info-card"><h3>Your next step</h3><p style="color:var(--muted);font-size:12px">Explore opportunities and save the ones that interest you.</p><button class="primary action-wide" onclick="page('Explore')">Explore opportunities</button></aside></div>`;if(tg){try{tg.HapticFeedback?.selectionChanged()}catch(e){}}}
+function personCard(x){return `<div class="community-card"><div class="face">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}<br>${x[3]}</p><button class="primary" onclick="this.textContent=this.textContent==='Request sent'?'＋ Connect':'Request sent'">＋ Connect</button></div>`}function filterPeople(){const q=$('peopleSearch').value.toLowerCase();$('peopleGrid').innerHTML=people.filter(x=>x.join(' ').toLowerCase().includes(q)).map(personCard).join('')||'<div class="empty">No students found.</div>'}
+$('categories').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#categories .chip').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.cat;render()});$('search').addEventListener('input',render);
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-page]');
+ if(tab){e.preventDefault();page(tab.dataset.page);closeMoreSheet();return;}
+});
+function openMoreSheet(){ $('moreSheet').classList.add('open');$('moreBackdrop').classList.add('open');$('moreNavButton').setAttribute('aria-expanded','true'); }
+function closeMoreSheet(){ $('moreSheet').classList.remove('open');$('moreBackdrop').classList.remove('open');$('moreNavButton').setAttribute('aria-expanded','false'); }
+$('moreNavButton')?.addEventListener('click',()=>{ $('moreSheet').classList.contains('open')?closeMoreSheet():openMoreSheet(); });
+$('moreBackdrop')?.addEventListener('click',closeMoreSheet);
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.jump)));$('submitBtn').addEventListener('click',openSubmit);
+if(tg){tg.BackButton.onClick(()=>{if($('detailModal').classList.contains('open'))closeDetail();else if($('moreSheet').classList.contains('open'))closeMoreSheet();else page('Home')})}
+
+function modal(html){$('detailModalContent').innerHTML=html+'<button class="close-modal" onclick="closeDetail()">×</button>';$('detailModal').classList.add('open');if(tg)tg.BackButton.show()}
+const fopt=k=>config.filters.find(x=>x.key===k)?.options||[];
+const selOpts=(id,arr,cur)=>`<select class="field" id="${id}">${arr.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+function openOnboarding(){modal(`<div class="detail-card"><div class="eyebrow">${me.onboarded?'Your profile':'Welcome to FOMO'}</div><h1>${me.onboarded?'Edit profile':'Set up your profile'}</h1><p>Pick your interests so FOMO can shape your feed.</p><div class="tags" id="obInt" style="gap:8px">${config.categories.map(c=>`<button type="button" class="chip ${me.interests.includes(c.key)?'selected':''}" data-k="${esc(c.key)}" onclick="this.classList.toggle('selected')">${esc(c.label)}</button>`).join('')}</div><div style="display:grid;gap:9px;margin:14px 0">${selOpts('obAud',fopt('audience'),me.audience)}<input class="field" id="obCity" placeholder="City" maxlength="60" value="${esc(me.city||'')}"><label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="obDisc" ${me.discoverable?'checked':''}> Let other students find me in Friends</label></div><button class="primary action-wide" onclick="saveProfile()">Save</button></div>`)}
+async function saveProfile(){const body={interests:[...document.querySelectorAll('#obInt .chip.selected')].map(b=>b.dataset.k),audience:$('obAud').value,city:$('obCity').value,discoverable:$('obDisc').checked};try{me=(await API('/me',{method:'PUT',body})).user;closeDetail();if(currentPage==='Profile')page('Profile')}catch(e){alert('Could not save, please try again.')}}
+function openSubmit(){modal(`<div class="detail-card"><div class="eyebrow">Share with students</div><h1>Submit opportunity</h1><p>Submissions are reviewed before they appear.</p><div style="display:grid;gap:9px;margin:14px 0"><input class="field" id="sTitle" placeholder="Title" maxlength="200"><select class="field" id="sCat">${config.categories.map(c=>`<option value="${esc(c.key)}">${esc(c.label)}</option>`).join('')}</select><input class="field" type="date" id="sDate"><input class="field" id="sOrg" placeholder="Organizer" maxlength="200"><input class="field" id="sWhere" placeholder="Location (e.g. Almaty · Hybrid)" maxlength="200">${selOpts('sCountry',fopt('country'))}${selOpts('sAud',['All students',...fopt('audience')])}${selOpts('sFmt',fopt('format'))}${selOpts('sFee',fopt('fee'))}<input class="field" id="sUrl" placeholder="Official link (https://...)"><textarea class="field" id="sDesc" rows="3" maxlength="600" placeholder="Short description"></textarea></div><button class="primary action-wide" onclick="submitOpp()">Send for review</button></div>`)}
+async function submitOpp(){const b={title:$('sTitle').value,cat:$('sCat').value,date:$('sDate').value,org:$('sOrg').value,where:$('sWhere').value,country:$('sCountry').value,audience:$('sAud').value,format:$('sFmt').value,fee:$('sFee').value,url:$('sUrl').value,desc:$('sDesc').value};try{await API('/opportunities',{method:'POST',body:b});closeDetail();alert('Thanks! We will review it soon.')}catch(e){alert('Please fill in title, category and date.')}}
+async function init(){
+ try{const[c,o,m]=await Promise.all([API('/config'),API('/opportunities'),API('/me',{method:'POST'})]);config=c;opportunities=o.map(cleanOpp);me=m.user;saved=new Set(m.saved)}
+ catch(e){$('eventList').innerHTML='<div class="empty">Could not connect to FOMO.<br>Please open the app from Telegram.</div>';return}
+ $('filters').innerHTML=config.filters.map(f=>`<select class="field" id="f_${f.key}"><option value="All">${esc(f.any)}</option>${f.options.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`).join('');
+ config.filters.forEach(f=>$('f_'+f.key).addEventListener('input',render));
+ $('categories').innerHTML=[{key:'All',label:'All'},...config.categories].map((c,i)=>`<button class="chip ${i?'':'selected'}" data-cat="${esc(c.key)}">${esc(c.label)}</button>`).join('');
+ document.querySelector('.avatar').textContent=(me.first_name||'A')[0].toUpperCase();
+ page('Home');if(!me.onboarded)openOnboarding();
+}
+init();
+</script>
+</body>
+</html>
